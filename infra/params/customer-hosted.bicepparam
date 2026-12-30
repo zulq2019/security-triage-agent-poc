@@ -1,4 +1,4 @@
-// Model 2 - customer-hosted, single tenant in the CUSTOMER's subscription (SDD 18.2). No Wipro dependency at run
+// Model 2 - customer-hosted, single tenant in the CUSTOMER's subscription (SDD 18.2). No provider dependency at run
 // time. The customer's admin deploys this; tenants are ignored. Every [to confirm] value is the customer's choice.
 using '../main.bicep'
 

@@ -161,7 +161,7 @@ One constant tenant. Every repository belongs to it.
 }
 ```
 
-### Multi-tenant, Wipro-hosted
+### Multi-tenant, Provider-hosted
 
 One entry per customer. `Repositories` decides which tenant a run belongs to (exact `org/repo` or `org/*`). A repository that matches no
 tenant is refused; it never falls back to another tenant's connection. Each tenant has its own vault, so one tenant's identity cannot read
@@ -174,7 +174,7 @@ another's secrets. The shared model deployment sits in `Defaults`.
     "Defaults": {
       "ModelProvider": {
         "Provider": "openai-compatible",
-        "BaseUrl": "https://wipro-secagent-example.openai.azure.com/openai/v1/",
+        "BaseUrl": "https://provider-secagent-example.openai.azure.com/openai/v1/",
         "Secret": "kv:https://kv-secagent-shared.vault.azure.net/secrets/azure-openai-key",
         "Settings": { "Flavor": "azureopenai" }
       }

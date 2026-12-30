@@ -16,7 +16,7 @@
 #   export SECAGENT_KV_OPERATORS_GROUP_ID=<object id of the group that sets Key Vault secrets>   # optional
 #   infra/deploy.sh -p dev -g rg-secagent-dev-uks [-s <subscription id>] [-l uksouth] [--create-rg] [--what-if-only] [--yes]
 #
-#   -p  parameter file name under infra/params without extension: dev | wipro-hosted | customer-hosted | <your copy>
+#   -p  parameter file name under infra/params without extension: dev | provider-hosted | customer-hosted | <your copy>
 #   -g  resource group (created only with --create-rg; otherwise it must already exist)
 #   -s  subscription id or name (default: the current az account)
 #   -l  region for the resource group and the deployment record (default uksouth)

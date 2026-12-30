@@ -32,14 +32,14 @@ in-process calls:
 
 The same template deploys both business models; only the parameter file changes:
 
-| | Wipro-hosted (model 1) | Customer-hosted (model 2) |
+| | Provider-hosted (model 1) | Customer-hosted (model 2) |
 |---|---|---|
-| Parameter file | `infra/params/wipro-hosted.bicepparam` | `infra/params/customer-hosted.bicepparam` |
-| Subscription | Wipro's | The customer's |
+| Parameter file | `infra/params/provider-hosted.bicepparam` | `infra/params/customer-hosted.bicepparam` |
+| Subscription | The provider's | The customer's |
 | Tenancy | Multi-tenant: one Key Vault and one set of `raw-`, `evidence-`, `context-` containers per customer tenant | Single tenant: one vault, one set of containers |
-| `SECAGENT_PROFILE` passed to the apps | `wipro-hosted` | `customer-hosted` |
-| Models | Wipro's Azure OpenAI (UK South) | Customer's own Azure OpenAI (default), or an existing endpoint (`existingModelBaseUrl`) |
-| Who deploys | Wipro platform team | Customer's Azure admin, from their copy of the repo |
+| `SECAGENT_PROFILE` passed to the apps | `provider-hosted` | `customer-hosted` |
+| Models | The provider's Azure OpenAI (UK South) | Customer's own Azure OpenAI (default), or an existing endpoint (`existingModelBaseUrl`) |
+| Who deploys | Provider's platform team | Customer's Azure admin, from their copy of the repo |
 
 `infra/params/dev.bicepparam` is the cheap, public-endpoint shape for a first try-out (one synthetic tenant).
 
@@ -142,7 +142,7 @@ Every resource is tagged `workload`, `environment`, `deploymentModel`, `owner`, 
 | Private endpoints | `pe-<target>` | privateendpoint | Blob, every Key Vault, SQL, Service Bus (Premium), Azure OpenAI, ACR (Premium) |
 | User-assigned identities ×11 | `id-orchestrator-dev`, … | identity | One per agent (SDD 13.1) |
 | Key Vault (platform) | `kv-secagent-dev-xxxxx` | keyvault | RBAC mode, soft delete, purge protection (param), audit logs; no secrets created |
-| Key Vault per tenant | `kv-<tenant>-dev-xxxxx` | keyvault | One per entry in `tenants` (Wipro-hosted); connector tokens per customer (SDD 18.1) |
+| Key Vault per tenant | `kv-<tenant>-dev-xxxxx` | keyvault | One per entry in `tenants` (Provider-hosted); connector tokens per customer (SDD 18.1) |
 | Service Bus namespace | `sb-secagent-dev-uks-xxxxx` | servicebus | Local (SAS) auth off, TLS 1.2; Standard (dev) or Premium |
 | Queues | `runs`, `scan`, `triage`, `fix-library`, `fix-secret`, `fix-code`, `fix-binary`, `verify`, `results` | servicebus | Sessions (SessionId = run id; on `runs` the intake uses the run target `owner/repo#pr`, see below), duplicate detection, max delivery count, lock duration, TTL, dead-letter on expiry |
 | Topic + subscriptions | `run-events` → `dashboard`, `audit` (+ `extraTopicSubscriptions`) | servicebus | Pub/sub for run progress |
@@ -216,7 +216,7 @@ infra/
   deploy.sh                  what-if, confirm, deploy, save outputs + SQL grant script (documented, not run)
   params/
     dev.bicepparam           cheap public-endpoint dev shape
-    wipro-hosted.bicepparam  model 1, prod shape, multi-tenant
+    provider-hosted.bicepparam  model 1, prod shape, multi-tenant
     customer-hosted.bicepparam  model 2, prod shape, single tenant
   modules/
     network.bicep  privateendpoint.bicep  monitoring.bicep  identity.bicep
@@ -250,14 +250,14 @@ export SECAGENT_SQL_ADMIN_LOGIN=<display name of that group>
 export SECAGENT_KV_OPERATORS_GROUP_ID=<object id of the Key Vault operators group>   # optional
 ```
 
-### Model 1: Wipro-hosted
+### Model 1: Provider-hosted
 
-1. Copy `params/wipro-hosted.bicepparam` per environment (`test`, `preprod`, `prod`) and set the tenant codes,
+1. Copy `params/provider-hosted.bicepparam` per environment (`test`, `preprod`, `prod`) and set the tenant codes,
    VNet ranges, sizes and `[to confirm]` values.
 2. Preview, then deploy:
    ```bash
-   infra/deploy.sh -p wipro-hosted -g rg-secagent-prd-uks --what-if-only   # look first
-   infra/deploy.sh -p wipro-hosted -g rg-secagent-prd-uks                  # what-if again, confirm, deploy
+   infra/deploy.sh -p provider-hosted -g rg-secagent-prd-uks --what-if-only   # look first
+   infra/deploy.sh -p provider-hosted -g rg-secagent-prd-uks                  # what-if again, confirm, deploy
    ```
    Add `--create-rg` only if you have rights to create resource groups in the subscription.
 3. Onboarding a new customer tenant = add its code to `tenants` and redeploy. This creates its vault and
@@ -273,7 +273,7 @@ export SECAGENT_KV_OPERATORS_GROUP_ID=<object id of the Key Vault operators grou
    infra/deploy.sh -p customer-hosted -g rg-secagent-prd-uks --what-if-only
    infra/deploy.sh -p customer-hosted -g rg-secagent-prd-uks
    ```
-3. Nothing in the deployment points back to Wipro: images are built into the customer's own registry and the
+3. Nothing in the deployment points back to the provider: images are built into the customer's own registry and the
    models are the customer's own.
 4. Customer extensions (SDD 20), for example an in-house fixer, go in `additionalAgents` in their parameter
    file (example in `customer-hosted.bicepparam`). No module or `main.bicep` change is needed.
@@ -320,7 +320,7 @@ moves the bill, roughly in order of likely impact:
 - **Log Analytics / Application Insights.** Billed by GB ingested and by retention beyond the included period.
   Verbose traces and diagnostic logs (Service Bus, SQL audit, storage) can grow quickly; `logDailyQuotaGb` caps it.
 - **Private networking.** Each private endpoint has an hourly charge plus data processed; each private DNS zone
-  has a monthly charge. The Wipro-hosted model has one Key Vault private endpoint per tenant.
+  has a monthly charge. The Provider-hosted model has one Key Vault private endpoint per tenant.
 - **Storage.** Capacity (evidence under WORM cannot be deleted until retention ends, so it accumulates),
   transactions, and redundancy (ZRS costs more than LRS).
 - **Container registry.** Daily charge by SKU; Premium (needed for private endpoint) costs more.

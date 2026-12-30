@@ -28,7 +28,7 @@ on:
       parameters:
         description: Bicep parameter file under infra/params (without .bicepparam)
         type: choice
-        options: [dev, wipro-hosted, customer-hosted]
+        options: [dev, provider-hosted, customer-hosted]
         default: dev
       image_tag:
         description: Image tag to roll out (the git SHA that build-images pushed)

@@ -681,7 +681,7 @@ table.ut{width:100%;border-collapse:collapse}
       </div>
       <div class="cx-sp"></div>
       <div class="cx-dep">
-        <div class="seg" id="cxDep" role="group" aria-label="Deployment model"><button data-d="wipro" class="on">Wipro-hosted</button><button data-d="customer">Customer-hosted</button></div>
+        <div class="seg" id="cxDep" role="group" aria-label="Deployment model"><button data-d="provider" class="on">Provider-hosted</button><button data-d="customer">Customer-hosted</button></div>
         <div class="why" id="cxDepWhy"></div>
       </div>
       <button class="btn primary" id="cxAdd"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Add connector</button>
@@ -733,7 +733,7 @@ const C = [
 const SOON = [['Azure DevOps', 'DO', 'linear-gradient(140deg,#2b88d8,#0063b1)', 'Repos and pipelines'], ['ServiceNow', 'SN', 'linear-gradient(140deg,#62d84e,#1f8a48)', 'Change and incident tickets'],
   ['Slack', 'S', 'linear-gradient(140deg,#7e3b80,#4a154b)', 'Alerts and summaries'], ['Snyk · Trivy · Semgrep', 'SC', 'linear-gradient(140deg,#6b7f88,#3e4f57)', 'More scanner adapters'],
   ['A2A partner agents', 'A2A', 'linear-gradient(140deg,#c77700,#8a5200)', 'Hand work to partner agents']];
-const DEP = {wipro: 'Wipro runs the agent; your org admin approves each connection once and can revoke it at any time.',
+const DEP = {provider: 'The provider runs the agent; your org admin approves each connection once and can revoke it at any time.',
              customer: 'Runs in your Azure tenant; your team owns every connection, credential and the Key Vault.'};
 const S = {github: ['[your-org]/orders-api', '[your-org]/portal-ui'], jira: [], repo: '[your-org]/orders-api', settings: {}};
 const FIXERS = [['secrets', 'Secrets'], ['library', 'Library'], ['unsafe', 'Unsafe code'], ['binary', 'Binary / licence'], ['framework', 'Framework', true], ['ui', 'UI', true]];
@@ -848,7 +848,7 @@ $c('#cxSoon').innerHTML = SOON.map(([n, m, bg, p]) => `<div class="cx-card"><div
 const dep = d => { document.querySelectorAll('#cxDep button').forEach(b => b.classList.toggle('on', b.dataset.d === d)); $c('#cxDepWhy').textContent = DEP[d]; };
 document.querySelectorAll('#cxDep button').forEach(b => b.onclick = () => dep(b.dataset.d));
 $c('#cxAdd').onclick = picker;
-dep('wipro'); render();
+dep('provider'); render();
 setTimeout(() => { const l = document.querySelector('#cfgLabel'); if (l) l.title = l.textContent; }, 1500);
 window.__cx = {state: S, connectors: C};
 })();

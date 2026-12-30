@@ -186,7 +186,7 @@ public class TenantResolutionTests
     {
         using var sp = ConnectorTestKit.Services(All.MultiTenant(), b => b.Plugins());
         var r = sp.GetRequiredService<ITenantConnectionResolver>();
-        Assert.Equal("fake", r.Resolve("contoso", ConnectorKind.ModelProvider)!.Provider);      // Defaults (Wipro model gateway)
+        Assert.Equal("fake", r.Resolve("contoso", ConnectorKind.ModelProvider)!.Provider);      // Defaults (provider's model gateway)
         Assert.Null(r.Resolve("contoso", ConnectorKind.Notifier));
         var notifiers = sp.GetRequiredService<IConnectorClientFactory<INotifierClient>>();
         Assert.False(notifiers.TryForTenant("contoso", out _));

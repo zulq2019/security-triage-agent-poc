@@ -1,10 +1,10 @@
-// Model 1 - Wipro-hosted, multi-tenant service in Wipro's Azure subscription (SDD 18.1). Prod shape; copy to
+// Model 1 - Provider-hosted, multi-tenant service in the provider's Azure subscription (SDD 18.1). Prod shape; copy to
 // test / preprod and change environmentName and sizes. Every [to confirm] value needs sign-off (docs/infra.md).
 using '../main.bicep'
 
 param environmentName = 'prod'
 param location = 'uksouth'
-param deploymentModel = 'wipro-hosted'
+param deploymentModel = 'provider-hosted'
 // Synthetic example tenant codes. Each gets its own Key Vault and raw / evidence / context containers.
 param tenants = ['contoso', 'fabrikam']
 

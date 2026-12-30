@@ -5,7 +5,7 @@ using '../main.bicep'
 
 param environmentName = 'dev'
 param location = 'uksouth'
-param deploymentModel = 'wipro-hosted'
+param deploymentModel = 'provider-hosted'
 param tenants = ['demo'] // one synthetic tenant so the per-tenant Key Vault / containers path is exercised
 
 param owner = 'secagent-poc'

@@ -4,7 +4,7 @@ public enum DeploymentModel
 {
     /// <summary>Customer-hosted: one constant tenant owns every connection (SDD 9.7).</summary>
     SingleTenant,
-    /// <summary>Wipro-hosted: one entry per customer tenant; repositories map to exactly one tenant; no cross-tenant fallback.</summary>
+    /// <summary>Provider-hosted: one entry per customer tenant; repositories map to exactly one tenant; no cross-tenant fallback.</summary>
     MultiTenant,
 }
 
@@ -18,7 +18,7 @@ public sealed class ConnectorOptions
     public string DefaultTenant { get; set; } = "default";
     public Dictionary<string, TenantConnectionsOptions> Tenants { get; set; } = new(StringComparer.OrdinalIgnoreCase);
     /// <summary>Connections shared by every tenant unless a tenant overrides them. Multi-tenant: only the model provider may be shared
-    /// (the Wipro model gateway); a shared GitHub / Jira / Black Duck / Teams connection would cross tenant boundaries and is rejected.</summary>
+    /// (the provider's model gateway); a shared GitHub / Jira / Black Duck / Teams connection would cross tenant boundaries and is rejected.</summary>
     public TenantConnectionsOptions Defaults { get; set; } = new();
     /// <summary>Multi-tenant: secret reference schemes that are tenant-scoped (Key Vault per tenant). "env" / "gh-cli" are process-wide.</summary>
     public List<string> MultiTenantSecretSchemes { get; set; } = ["kv", "memory"];
