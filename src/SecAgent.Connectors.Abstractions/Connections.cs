@@ -23,7 +23,7 @@ public sealed record ConnectionSettings(string TenantId, ConnectorKind Kind, str
         : throw new ConnectorConfigurationException($"{Kind} connection '{Provider}' for tenant '{TenantId}' needs a Secret reference (e.g. env:NAME or kv:name)");
 }
 
-/// <summary>Per-tenant connection lookup. Multi-tenant (Wipro-hosted): each tenant has its own connections and secrets, and an unknown
+/// <summary>Per-tenant connection lookup. Multi-tenant (Provider-hosted): each tenant has its own connections and secrets, and an unknown
 /// tenant never falls back to another tenant's connection. Single-tenant (customer-hosted): one constant tenant.</summary>
 public interface ITenantConnectionResolver
 {

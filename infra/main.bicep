@@ -3,7 +3,7 @@
 // Composition root only: it owns the naming convention and wires module OUTPUTS (ids, names, endpoints) into
 // other modules. Modules never look each other up by name. Everything that differs between environments or
 // between the two deployment models (SDD 18) is a parameter, set in params/*.bicepparam:
-//   - wipro-hosted    : multi-tenant service in Wipro's subscription (params/wipro-hosted.bicepparam)
+//   - provider-hosted    : multi-tenant service in the provider's subscription (params/provider-hosted.bicepparam)
 //   - customer-hosted : single tenant in the customer's own subscription (params/customer-hosted.bicepparam)
 // Agents come from the typed catalogue in agents.bicep (+ additionalAgents). Queues, subscriptions, identities,
 // KEDA rules, role assignments and Container Apps are all derived from that list, so a new agent needs no module
@@ -40,10 +40,10 @@ param environmentName string
 param workload string = 'secagent'
 
 @description('Deployment model label: tags + SECAGENT_PROFILE for the apps. Behaviour is driven by the other parameters (for example tenants), not by this label.')
-@allowed(['wipro-hosted', 'customer-hosted'])
+@allowed(['provider-hosted', 'customer-hosted'])
 param deploymentModel string
 
-@description('Tenant codes for a multi-tenant (Wipro-hosted) deployment. Each gets its own Key Vault and per-tenant Blob containers. Empty = single tenant.')
+@description('Tenant codes for a multi-tenant (Provider-hosted) deployment. Each gets its own Key Vault and per-tenant Blob containers. Empty = single tenant.')
 param tenants tenantCode[] = []
 
 @minLength(2)
